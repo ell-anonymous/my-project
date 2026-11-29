@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NAEL PROJECT — Digital Showcase</title>
+
+  <!-- Google Fonts: Syne, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .font-display-editorial {
+      font-family: 'Syne', 'Arial Black', sans-serif;
+    }
+    .font-sans-body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Subtle Tactile Paper Grain Overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    .carousel-stage {
+      perspective: 1200px;
+      touch-action: pan-y;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 640px) {
+      .carousel-stage {
+        perspective: 1450px;
+      }
+    }
+
+    .carousel-card {
+      transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 580ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .carousel-card.is-dragging {
+      transition: opacity 220ms ease;
+    }
+  </style>
+</head>
+<body class="font-sans-body relative min-h-[100dvh] w-full overflow-x-hidden bg-[#E8E9EB] text-[#111111] selection:bg-[#E54837] selection:text-[#F5F5F7]">
+
+  <!-- Architectural Registration Grid, Vermilion Pillar & Circular Compass Background -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(ellipse 85% 70% at 50% 45%, #F2F3F5 0%, #E8E9EB 62%, #DCDDE0 100%);"
+    ></div>
+
+    <!-- Signature Vermilion Vertical Editorial Block -->
+    <div
+      class="absolute top-0 left-1/2 h-[38vh] w-[112px] -translate-x-1/2 bg-[#E54837] sm:h-[44vh] sm:w-[195px]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Architectural Crosshair (+) Registration Grid -->
+    <div
+      class="font-mono-code mx-auto grid h-full max-w-7xl grid-cols-4 grid-rows-3 px-4 py-20 text-[10px] text-[#111111]/30 sm:px-10 sm:text-xs"
+      aria-hidden="true"
+    >
+      <span class="self-start justify-self-start">+</span>
+      <span class="self-start justify-self-center">+</span>
+      <span class="self-start justify-self-center">+</span>
+      <span class="self-start justify-self-end">+</span>
+
+      <span class="self-center justify-self-start">+</span>
+      <span class="self-center justify-self-center opacity-0">+</span>
+      <span class="self-center justify-self-center opacity-0">+</span>
+      <span class="self-center justify-self-end">+</span>
+
+      <span class="self-end justify-self-start">+</span>
+      <span class="self-end justify-self-center">+</span>
+      <span class="self-end justify-self-center">+</span>
+      <span class="self-end justify-self-end">+</span>
+    </div>
+
+    <!-- Bottom Circular Exhibition Dial Accent -->
+    <div
+      class="absolute -bottom-40 left-1/2 h-[240px] w-[240px] -translate-x-1/2 rounded-full border border-dashed border-[#111111]/20 bg-[#DFDFE2]/60 sm:-bottom-36 sm:h-[290px] sm:w-[290px]"
+      aria-hidden="true"
+    ></div>
+
+    <div class="paper-grain absolute inset-0"></div>
+  </div>
+
+  <!-- Fixed Minimalist Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-[#111111]/12 bg-[#E8E9EB]/90 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-10">
+      <!-- Editorial Logo -->
+      <button
+        type="button"
+        data-nav="HOME"
+        class="group flex items-center gap-2.5 text-left focus:outline-none"
+        aria-label="NAEL PROJECT Digital Showcase Home"
+      >
+        <span class="font-display-editorial text-lg font-black tracking-[0.05em] text-[#111111] transition-colors group-hover:text-[#E54837] sm:text-2xl">
+          NAEL PROJECT.
+        </span>
+        <span class="font-mono-code hidden text-[10px] font-medium tracking-[0.24em] text-[#52545A] lg:inline-block">
+          DIGITAL SHOWCASE
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktop-nav" class="hidden items-center gap-9 md:flex" aria-label="Primary Navigation"></nav>
+
+      <!-- Right Emblem & Status Indicator (Desktop) -->
+      <div class="hidden items-center gap-3 md:flex">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#E54837]"></span>
+        <span class="font-mono-code text-[10px] font-medium tracking-[0.2em] text-[#333333]">
+          ARCHIVE EDITION ’26
+        </span>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#111111]/20 bg-[#F4F4F6] text-[#111111] transition-colors active:scale-95 hover:border-[#E54837] hover:text-[#E54837] md:hidden"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu" class="h-4 w-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-drawer"
+    class="fixed inset-0 z-40 hidden flex-col justify-between bg-[#E8E9EB]/98 px-6 pt-20 pb-8 backdrop-blur-xl md:hidden"
+  >
+    <nav id="mobile-nav" class="flex flex-col gap-4 pt-2" aria-label="Mobile Navigation"></nav>
+    <div class="space-y-2 border-t border-[#111111]/15 pt-5">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full bg-[#E54837]"></span>
+        <span class="font-mono-code text-[10px] font-bold tracking-[0.2em] text-[#111111]">
+          ARCHIVE EDITION ’26
+        </span>
+      </div>
+      <p class="font-mono-code text-[10px] font-medium tracking-[0.18em] text-[#4B4E54]">
+        NAEL PROJECT — INDEPENDENT DIGITAL CREATOR
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Content Stage -->
+  <main class="relative z-10">
+    <!-- SECTION 1: HOME (3D EXHIBITION STAGE) -->
+    <section id="section-HOME" class="flex min-h-[100dvh] flex-col justify-between pt-16 pb-5 sm:pt-24 sm:pb-9">
+      <!-- Compact Neo-Editorial Hero Header -->
+      <div class="mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-2 text-center sm:px-10 sm:pt-0">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="h-[1.5px] w-4 bg-[#111111] sm:w-6"></span>
+          <span class="font-mono-code text-[9px] font-bold tracking-[0.22em] text-[#111111] sm:text-[11px] sm:tracking-[0.28em]">
+            INDEPENDENT DIGITAL CREATOR.
+          </span>
+          <span class="h-[1.5px] w-4 bg-[#111111] sm:w-6"></span>
+        </div>
+
+        <div class="relative mt-1.5 flex flex-col items-center sm:mt-3">
+          <h1 class="font-display-editorial relative text-[30px] leading-tight font-extrabold tracking-[0.04em] text-[#111111] sm:text-6xl lg:text-[68px] lg:leading-none">
+            NAEL PROJECT.
+          </h1>
+          <p class="mt-2 max-w-[320px] rounded-2xl bg-[#E8E9EB]/85 px-3.5 py-1 text-[11px] font-medium leading-relaxed text-[#26272B] backdrop-blur-sm sm:mt-2.5 sm:max-w-lg sm:rounded-full sm:px-4 sm:text-sm">
+            A collection of digital experiences, experiments, and websites built with creativity.
+          </p>
+        </div>
+
+        <!-- Dynamic Exhibition Counter Pill -->
+        <div class="mt-2.5 inline-flex max-w-[92vw] items-center gap-2.5 rounded-full border border-[#111111]/20 bg-[#F5F5F7]/95 px-3.5 py-1.5 shadow-sm backdrop-blur-md sm:mt-3.5 sm:gap-3 sm:px-4">
+          <span class="font-mono-code shrink-0 text-[10px] font-bold tracking-[0.18em] text-[#111111] sm:text-[11px] sm:tracking-[0.2em]">
+            <span id="counter-current">01</span>
+            <span id="counter-total" class="text-[#6E7178]">/ 10</span>
+          </span>
+          <span class="h-3 w-[1px] shrink-0 bg-[#111111]/20"></span>
+          <span id="counter-title" class="font-mono-code truncate text-[10px] font-bold tracking-[0.16em] text-[#E54837] uppercase sm:tracking-[0.18em]">
+            PORTFOLIO NAEL
+          </span>
+        </div>
+      </div>
+
+      <!-- Primary Centerpiece: Horizontal 3D Project Carousel -->
+      <div class="my-auto py-1 sm:py-2">
+        <div class="relative flex w-full flex-col items-center select-none">
+          <div
+            id="carousel-stage"
+            class="carousel-stage relative flex h-[285px] w-full cursor-grab items-center justify-center sm:h-[385px] lg:h-[430px]"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured Digital Projects 3D Carousel"
+          >
+            <!-- Subtle Architectural Circular Compass Ring Behind Active Card -->
+            <div
+              class="pointer-events-none absolute top-1/2 left-1/2 h-[265px] w-[265px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#111111]/15 sm:h-[420px] sm:w-[420px]"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Cards injected via JS -->
+            <div id="carousel-cards-container" class="relative flex h-full w-full items-center justify-center"></div>
+          </div>
+
+          <!-- Active Project Description & Carousel Controls Bar -->
+          <div class="mt-3 flex w-full max-w-4xl flex-col items-center justify-between gap-3.5 px-4 sm:mt-6 sm:flex-row sm:gap-4 sm:px-8">
+            <div class="max-w-md text-center sm:text-left">
+              <p id="active-project-desc" class="line-clamp-2 min-h-[2.6em] text-xs font-medium leading-relaxed text-[#3D3F45] sm:min-h-0 sm:text-[13px]"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:flex-nowrap sm:gap-3.5">
+              <button
+                type="button"
+                id="btn-prev"
+                aria-label="Previous project"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#111111]/20 bg-[#F5F5F7] text-[#111111] shadow-sm transition-all duration-300 hover:border-[#E54837] hover:bg-[#E54837] hover:text-[#F5F5F7] active:scale-95"
+              >
+                <i data-lucide="chevron-left" class="h-4 w-4"></i>
+              </button>
+
+              <div id="carousel-dots" class="flex items-center gap-1 sm:gap-1.5" role="tablist" aria-label="Select project slide"></div>
+
+              <button
+                type="button"
+                id="btn-next"
+                aria-label="Next project"
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#111111]/20 bg-[#F5F5F7] text-[#111111] shadow-sm transition-all duration-300 hover:border-[#E54837] hover:bg-[#E54837] hover:text-[#F5F5F7] active:scale-95"
+              >
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+              </button>
+
+              <a
+                id="btn-visit-active"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-[#111111] px-4 py-2.5 text-[10px] font-semibold tracking-[0.18em] text-[#F5F5F7] transition-all duration-300 hover:border-[#E54837] hover:bg-[#E54837] active:scale-95 sm:ml-1 sm:tracking-[0.2em]"
+              >
+                <span>VISIT</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Bottom Exhibition Footer -->
+      <footer class="font-mono-code mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-2 text-[9px] font-semibold tracking-[0.14em] text-[#4B4E54] sm:px-10 sm:text-[10px] sm:tracking-[0.2em]">
+        <span class="hidden sm:inline">© 2026 NAEL PROJECT — DRAG, SWIPE, OR USE ← →</span>
+        <span class="sm:hidden">SWIPE OR TAP ← →</span>
+        <button
+          type="button"
+          data-nav="PROJECTS"
+          class="py-1 text-[#111111] transition-colors hover:text-[#E54837]"
+        >
+          FULL INDEX (<span id="footer-total">10</span>) →
+        </button>
+      </footer>
+    </section>
+
+    <!-- SECTION 2: PROJECTS ARCHIVE -->
+    <section id="section-PROJECTS" class="mx-auto hidden min-h-[100dvh] max-w-6xl px-4 pt-22 pb-20 sm:px-10 sm:pt-28 sm:pb-24">
+      <div class="flex flex-col justify-between gap-5 border-b border-[#111111]/15 pb-6 sm:gap-6 sm:pb-8 md:flex-row md:items-end">
+        <div>
+          <p class="font-mono-code text-[10px] font-semibold tracking-[0.22em] text-[#E54837] sm:text-[11px] sm:tracking-[0.26em]">
+            EXHIBITION INDEX — 01 TO <span id="archive-total">10</span>
+          </p>
+          <h1 class="font-display-editorial mt-1.5 text-3xl font-black tracking-[0.03em] text-[#111111] sm:mt-2 sm:text-5xl">
+            SELECTED WORKS
+          </h1>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="archive-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Curated Editorial Rows -->
+      <div id="archive-list" class="divide-y divide-[#111111]/12"></div>
+
+      <div class="mt-10 flex justify-center sm:mt-12">
+        <button
+          type="button"
+          data-nav="HOME"
+          class="font-mono-code inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#111111] bg-[#111111] px-6 py-3.5 text-[10px] font-semibold tracking-[0.18em] text-[#F5F5F7] transition-colors hover:border-[#E54837] hover:bg-[#E54837] sm:w-auto sm:py-3 sm:text-[11px] sm:tracking-[0.2em]"
+        >
+          <i data-lucide="compass" class="h-3.5 w-3.5"></i>
+          <span>RETURN TO 3D EXHIBITION STAGE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ABOUT -->
+    <section id="section-ABOUT" class="mx-auto hidden min-h-[100dvh] max-w-4xl flex-col justify-center px-4 pt-22 pb-16 sm:px-10 sm:pt-28 sm:pb-20">
+      <p class="font-mono-code text-[10px] font-semibold tracking-[0.22em] text-[#E54837] sm:text-[11px] sm:tracking-[0.26em]">
+        CURATORIAL STATEMENT — NAEL PROJECT
+      </p>
+
+      <h1 class="font-display-editorial mt-3 text-3xl font-black leading-[1.1] tracking-[0.02em] text-[#111111] sm:mt-4 sm:text-6xl sm:leading-[1.08]">
+        CRAFTING DIGITAL SPACES WITH SWISS PRECISION &amp; KINETIC MOTION.
+      </h1>
+
+      <div class="mt-7 grid gap-5 border-t border-[#111111]/15 pt-7 text-sm font-medium leading-relaxed text-[#333333] sm:mt-10 sm:grid-cols-2 sm:gap-8 sm:pt-10 sm:text-base">
+        <p>
+          NAEL PROJECT is an independent digital practice dedicated to designing bespoke
+          websites, interactive exhibitions, and expressive web flagships. Rather than treating
+          interfaces as static utility pages, every build is approached as a graphic composition
+          with deliberate pacing, spatial depth, and bold typography.
+        </p>
+        <p>
+          Working at the intersection of editorial art direction and front-end engineering, each
+          project pairs custom motion choreography with disciplined, resilient code—turning
+          digital narratives into memorable spatial experiences.
+        </p>
+      </div>
+
+      <!-- Three Quiet Pillars -->
+      <div class="mt-8 grid gap-3.5 sm:mt-12 sm:grid-cols-3 sm:gap-4">
+        <div class="rounded-xl border border-[#111111]/15 bg-[#F5F5F7] p-4 shadow-sm sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-[10px] font-bold tracking-[0.2em] text-[#E54837]">01 / DIRECTION</span>
+            <i data-lucide="sparkles" class="h-4 w-4 text-[#E54837]"></i>
+          </div>
+          <p class="mt-2.5 text-xs font-medium leading-relaxed text-[#3D3F45] sm:mt-3">
+            Swiss grid visual systems, high-contrast editorial pacing, and bespoke art direction.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-[#111111]/15 bg-[#F5F5F7] p-4 shadow-sm sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-[10px] font-bold tracking-[0.2em] text-[#E54837]">02 / INTERACTION</span>
+            <i data-lucide="layers" class="h-4 w-4 text-[#E54837]"></i>
+          </div>
+          <p class="mt-2.5 text-xs font-medium leading-relaxed text-[#3D3F45] sm:mt-3">
+            3D spatial stages, fluid transitions, and tactile gesture-driven interfaces.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-[#111111]/15 bg-[#F5F5F7] p-4 shadow-sm sm:p-5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-[10px] font-bold tracking-[0.2em] text-[#E54837]">03 / ARCHITECTURE</span>
+            <i data-lucide="compass" class="h-4 w-4 text-[#E54837]"></i>
+          </div>
+          <p class="mt-2.5 text-xs font-medium leading-relaxed text-[#3D3F45] sm:mt-3">
+            Modular front-end craft engineered for clarity, responsiveness, and speed.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 sm:mt-12">
+        <button
+          type="button"
+          data-nav="HOME"
+          class="font-mono-code inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#111111] bg-[#111111] px-6 py-3.5 text-[10px] font-semibold tracking-[0.18em] text-[#F5F5F7] transition-all hover:border-[#E54837] hover:bg-[#E54837] sm:w-auto sm:py-3 sm:text-[11px] sm:tracking-[0.2em]"
+        >
+          <span>ENTER EXHIBITION GALLERY</span>
+          <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT -->
+    <section id="section-CONTACT" class="mx-auto hidden min-h-[100dvh] max-w-4xl flex-col justify-center px-4 pt-22 pb-16 sm:px-10 sm:pt-28 sm:pb-20">
+      <p class="font-mono-code text-[10px] font-semibold tracking-[0.22em] text-[#E54837] sm:text-[11px] sm:tracking-[0.26em]">
+        INQUIRIES &amp; COMMISSIONS
+      </p>
+
+      <h1 class="font-display-editorial mt-3 text-3xl font-black leading-tight tracking-[0.02em] text-[#111111] sm:mt-4 sm:text-6xl">
+        INITIATE A CONVERSATION.
+      </h1>
+
+      <p class="mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#3D3F45] sm:mt-5 sm:text-base">
+        Available for select digital flagships, interactive exhibitions, and creative
+        development collaborations worldwide.
+      </p>
+
+      <!-- Email Copy Card -->
+      <div class="mt-7 flex flex-col justify-between gap-4 rounded-xl border border-[#111111]/20 bg-[#F5F5F7] p-5 shadow-sm sm:mt-10 sm:flex-row sm:items-center sm:p-6">
+        <div class="min-w-0">
+          <span class="font-mono-code text-[10px] font-semibold tracking-[0.2em] text-[#52545A] sm:tracking-[0.22em]">
+            DIRECT ELECTRONIC MAIL
+          </span>
+          <p id="contact-email-text" class="font-display-editorial mt-1 break-all text-lg font-black tracking-[0.02em] text-[#111111] sm:break-normal sm:text-2xl">
+            alfin2007k@gmail.com
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="btn-copy-email"
+          class="font-mono-code inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#111111] bg-[#E54837] px-5 py-3 text-[11px] font-bold tracking-[0.18em] text-[#F5F5F7] transition-all hover:bg-[#111111] sm:w-auto sm:py-2.5"
+        >
+          <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+          <span>COPY ADDRESS</span>
+        </button>
+      </div>
+
+      <!-- Social Channels -->
+      <div id="social-links-grid" class="mt-7 grid gap-3 sm:mt-10 sm:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <!-- Subtle External Launch Notification Toast -->
+  <div
+    id="launch-toast"
+    role="status"
+    class="fixed right-4 bottom-4 left-4 z-50 hidden items-center gap-3 rounded-xl border border-[#111111] bg-[#111111] px-4 py-3 text-xs text-[#F5F5F7] shadow-2xl sm:right-6 sm:bottom-6 sm:left-auto sm:max-w-md"
+  >
+    <i data-lucide="external-link" class="h-4 w-4 shrink-0 text-[#E54837]"></i>
+    <div class="min-w-0">
+      <p class="font-mono-code text-[10px] font-bold tracking-[0.2em] text-[#E54837]">
+        OPENING EXTERNAL EXHIBITION
+      </p>
+      <p class="mt-0.5 truncate text-[#F5F5F7]">
+        <span id="toast-title"></span> —
+        <span id="toast-url" class="font-mono-code text-[11px] text-[#A8ABB2]"></span>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. PUSAT EDIT GAMBAR & LINK WEB (PALING MUDAH DIUBAH DI SINI)
+    // =========================================================================
+    const MEDIA_CONFIG = {
+      'portfolio': {
+        image: 'portfolio.png',
+        url: 'https://ell-portfolio-omega.vercel.app/',
+      },
+      'elfataweb': {
+        image: 'elfata.png',
+        url: 'https://elfata.vercel.app/',
+      },
+      'PANGSSNACK': {
+        image: 'pangs.png',
+        url: 'https://pangssnack.vercel.app/',
+      },
+      'Lost-Atlas': {
+        image: 'lostatlas.png',
+        url: 'https://losttatlas.vercel.app/',
+      },
+      'nebula-core': {
+        image: '',
+        url: 'https://example.com/project-05',
+      },
+      'solis-chronicle': {
+        image: '',
+        url: 'https://example.com/project-06',
+      },
+      'atelier-verre': {
+        image: '',
+        url: 'https://example.com/project-07',
+      },
+      'nocturne-press': {
+        image: '',
+        url: 'https://example.com/project-08',
+      },
+      'forma-kinetic': {
+        image: '',
+        url: 'https://example.com/project-09',
+      },
+      'kinetix-supply': {
+        image: '',
+        url: 'https://example.com/project-10',
+      },
+    };
+
+    // =========================================================================
+    // 1. HELPER: SVG EDITORIAL MOCKUP GENERATOR
+    // =========================================================================
+    function createEditorialMockup(config) {
+      const { bg1, bg2, ink, accent, headline, subline, tag, layoutType } = config;
+      let focalGraphic = '';
+
+      if (layoutType === 'monolith') {
+        focalGraphic = `
+          <rect x="330" y="62" width="140" height="376" fill="${accent}"/>
+          <rect x="255" y="110" width="290" height="280" fill="none" stroke="${ink}" stroke-opacity="0.3" stroke-width="1.2"/>
+          <line x1="180" y1="250" x2="620" y2="250" stroke="${ink}" stroke-opacity="0.2" stroke-width="1"/>
+        `;
+      } else if (layoutType === 'split') {
+        focalGraphic = `
+          <rect x="400" y="62" width="376" height="376" fill="${accent}" fill-opacity="0.92"/>
+          <line x1="400" y1="62" x2="400" y2="438" stroke="${ink}" stroke-opacity="0.25" stroke-width="1.2"/>
+          <circle cx="588" cy="250" r="88" fill="none" stroke="${ink}" stroke-opacity="0.45" stroke-width="1.5"/>
+        `;
+      } else if (layoutType === 'orbital') {
+        focalGraphic = `
+          <circle cx="400" cy="250" r="145" fill="none" stroke="${ink}" stroke-opacity="0.22" stroke-dasharray="4 6" stroke-width="1.5"/>
+          <ellipse cx="400" cy="250" rx="225" ry="68" transform="rotate(-14 400 250)" fill="none" stroke="${accent}" stroke-width="2"/>
+          <circle cx="400" cy="250" r="46" fill="${accent}"/>
+          <circle cx="595" cy="200" r="7" fill="${ink}"/>
+        `;
+      } else if (layoutType === 'gallery') {
+        focalGraphic = `
+          <rect x="92" y="135" width="180" height="230" fill="none" stroke="${ink}" stroke-opacity="0.35" stroke-width="1.2"/>
+          <rect x="310" y="102" width="180" height="275" fill="${accent}" fill-opacity="0.9"/>
+          <rect x="528" y="135" width="180" height="230" fill="none" stroke="${ink}" stroke-opacity="0.35" stroke-width="1.2"/>
+        `;
+      } else if (layoutType === 'atelier') {
+        focalGraphic = `
+          <path d="M140 385 Q400 95 660 385" fill="none" stroke="${ink}" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M210 385 Q400 165 590 385" fill="none" stroke="${accent}" stroke-width="2"/>
+          <rect x="345" y="160" width="110" height="170" fill="${accent}" fill-opacity="0.18" stroke="${ink}" stroke-opacity="0.4"/>
+        `;
+      } else if (layoutType === 'emblem') {
+        focalGraphic = `
+          <circle cx="400" cy="250" r="118" fill="none" stroke="${ink}" stroke-width="14"/>
+          <path d="M295 250 Q400 165 505 250 Q400 335 295 250 Z" fill="none" stroke="${ink}" stroke-width="12"/>
+          <circle cx="400" cy="250" r="24" fill="${ink}"/>
+        `;
+      } else if (layoutType === 'automotive') {
+        focalGraphic = `
+          <polygon points="150,350 480,145 650,145 340,350" fill="${accent}" fill-opacity="0.22"/>
+          <line x1="120" y1="330" x2="680" y2="170" stroke="${ink}" stroke-width="2"/>
+          <circle cx="565" cy="195" r="56" fill="none" stroke="${ink}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <text x="615" y="295" text-anchor="end" fill="${ink}" font-family="Arial Black, sans-serif" font-weight="900" font-size="88" letter-spacing="-4">1:1</text>
+        `;
+      } else if (layoutType === 'noir') {
+        focalGraphic = `
+          <circle cx="545" cy="250" r="145" fill="none" stroke="${ink}" stroke-opacity="0.35" stroke-dasharray="10 8" stroke-width="12"/>
+          <circle cx="545" cy="250" r="96" fill="${accent}" fill-opacity="0.85"/>
+          <line x1="110" y1="120" x2="110" y2="380" stroke="${accent}" stroke-width="4"/>
+        `;
+      } else if (layoutType === 'prism') {
+        focalGraphic = `
+          <circle cx="400" cy="250" r="138" fill="url(#prismGlow)"/>
+          <circle cx="400" cy="250" r="95" fill="none" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="2"/>
+          <circle cx="400" cy="250" r="42" fill="#E0F2FE" fill-opacity="0.9"/>
+        `;
+      } else {
+        focalGraphic = `
+          <polygon points="400,98 555,250 400,402 245,250" fill="${accent}" fill-opacity="0.88"/>
+          <polygon points="400,138 515,250 400,362 285,250" fill="none" stroke="${ink}" stroke-width="1.5"/>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+            <radialGradient id="prismGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#2563EB" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bgGrad)"/>
+          <rect x="24" y="24" width="752" height="452" fill="none" stroke="${ink}" stroke-opacity="0.18" stroke-width="1"/>
+          <text x="36" y="84" fill="${ink}" fill-opacity="0.45" font-family="monospace" font-size="12">+</text>
+          <text x="756" y="84" fill="${ink}" fill-opacity="0.45" font-family="monospace" font-size="12">+</text>
+          <text x="36" y="426" fill="${ink}" fill-opacity="0.45" font-family="monospace" font-size="12">+</text>
+          <text x="756" y="426" fill="${ink}" fill-opacity="0.45" font-family="monospace" font-size="12">+</text>
+          <line x1="24" y1="62" x2="776" y2="62" stroke="${ink}" stroke-opacity="0.16" stroke-width="1"/>
+          <circle cx="46" cy="43" r="3.5" fill="${accent}"/>
+          <circle cx="60" cy="43" r="3.5" fill="${ink}" fill-opacity="0.35"/>
+          <circle cx="74" cy="43" r="3.5" fill="${ink}" fill-opacity="0.18"/>
+          <text x="400" y="47" text-anchor="middle" fill="${ink}" fill-opacity="0.7" font-family="monospace" font-size="10" letter-spacing="3">${tag}</text>
+          <text x="748" y="47" text-anchor="end" fill="${ink}" fill-opacity="0.55" font-family="monospace" font-size="10" letter-spacing="2">INDEX</text>
+          ${focalGraphic}
+          <text x="400" y="244" text-anchor="middle" fill="${ink}" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="46" letter-spacing="4">${headline}</text>
+          <rect x="220" y="262" width="360" height="22" fill="${bg1}" fill-opacity="0.88"/>
+          <text x="400" y="277" text-anchor="middle" fill="${ink}" font-family="monospace" font-weight="700" font-size="10.5" letter-spacing="3.5">${subline}</text>
+          <line x1="24" y1="438" x2="776" y2="438" stroke="${ink}" stroke-opacity="0.15" stroke-width="1"/>
+          <text x="46" y="461" fill="${ink}" fill-opacity="0.6" font-family="monospace" font-size="9.5" letter-spacing="2.5">NAEL PROJECT EXHIBITION</text>
+          <text x="752" y="461" text-anchor="end" fill="${ink}" fill-opacity="0.75" font-family="monospace" font-size="9.5" letter-spacing="2.5">LAUNCH SITE →</text>
+        </svg>
+      `.trim();
+
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 2. CENTRALIZED EXHIBITION DATA
+    // =========================================================================
+    const RAW_PROJECTS_DATA = [
+      {
+        id: 'portfolio',
+        index: '01',
+        title: 'PORTFOLIO NAEL',
+        subtitle: 'Light & Dark, minimalist, modern.',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#F4F4F6',
+          bg2: '#E4E5E8',
+          ink: '#111111',
+          accent: '#E54837',
+          headline: 'NAEL // 01',
+          subline: 'CREATIVE DEVELOPER PORTFOLIO',
+          tag: 'PROJECT-01.WEB',
+          layoutType: 'monolith',
+        }),
+        description:
+          'Landing page portofolio kreatif bernuansa gelap dengan tipografi tebal, gradien biru lembut, serta tata letak minimalis modern.',
+        category: 'Web Experience',
+        technologies: ['React', 'HTML', 'CSS', 'JavaScript'],
+        year: '2025',
+      },
+      {
+        id: 'elfataweb',
+        index: '02',
+        title: 'ELFATA WEBSITE',
+        subtitle: 'Clean, minimalist, modern.',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#E54837',
+          bg2: '#D43B2A',
+          ink: '#111111',
+          accent: '#111111',
+          headline: 'ELFATA',
+          subline: 'CUSTOM PC STORE & SHOWCASE',
+          tag: 'PROJECT-02.WEB',
+          layoutType: 'emblem',
+        }),
+        description:
+          'A PC store and custom build landing page featuring a clean split-screen layout, bold typography, and a sleek product showcase.',
+        category: 'Commerce',
+        technologies: ['HTML', 'CSS', 'JavaScript'],
+        year: '2025',
+      },
+      {
+        id: 'PANGSSNACK',
+        index: '03',
+        title: 'PANGSSNACK',
+        subtitle: 'Playful, bold, pop-art',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#F7F8FA',
+          bg2: '#E2E4E8',
+          ink: '#111111',
+          accent: '#E54837',
+          headline: 'PANGSSNACK',
+          subline: 'PLAYFUL, BOLD, POP-ART',
+          tag: 'PROJECT-03.WEB',
+          layoutType: 'automotive',
+        }),
+        description:
+          'A vibrant food and beverage landing page featuring retro pop-art typography, high-contrast purple and yellow colors, and an interactive card showcase for crispy wonton chips and jumbo iced tea.',
+        category: 'Commerce',
+        technologies: ['Tailwind CSS', 'JavaScript', 'HTML', 'CSS'],
+        year: '2026',
+      },
+      {
+        id: 'Lost-Atlas',
+        index: '04',
+        title: 'LOST ATLAS',
+        subtitle: 'Dark, sleek, structured',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#111113',
+          bg2: '#1C1D21',
+          ink: '#F4F4F6',
+          accent: '#E54837',
+          headline: 'ATLAS // 04',
+          subline: 'DARK, SLEEK, STRUCTURED',
+          tag: 'PROJECT-04.WEB',
+          layoutType: 'noir',
+        }),
+        description:
+          'A personal travel journal and destination tracking web application featuring a dark-mode UI, warm amber accents, and clean dashboard cards to organize visited places and memories.',
+        category: 'Editorial',
+        technologies: ['i18next', 'Tailwind CSS', 'React', 'Supabase'],
+        year: '2026',
+      },
+      {
+        id: 'nebula-core',
+        index: '05',
+        title: 'AETHER CORE',
+        subtitle: 'Generative Shader Laboratory',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#0A0C12',
+          bg2: '#141926',
+          ink: '#F4F4F6',
+          accent: '#3B82F6',
+          headline: 'AETHER',
+          subline: 'REAL-TIME PARTICLE & LIGHT LAB',
+          tag: 'PROJECT-05.EXAMPLE',
+          layoutType: 'prism',
+        }),
+        description:
+          'Experimental WebGL shader playground simulating bioluminescent plasma rings and reactive fluid dynamics at 120fps.',
+        category: 'Interactive',
+        technologies: ['WebGL', 'GLSL', 'TypeScript', 'React'],
+        year: '2025',
+      },
+      {
+        id: 'solis-chronicle',
+        index: '06',
+        title: 'SOLIS CHRONICLE',
+        subtitle: 'Acoustic & Solar Field Journal',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#F1F2F4',
+          bg2: '#E3E4E7',
+          ink: '#111111',
+          accent: '#E54837',
+          headline: 'SOLIS',
+          subline: 'ACOUSTIC ECOLOGY & TELEMETRY',
+          tag: 'PROJECT-06.EXAMPLE',
+          layoutType: 'orbital',
+        }),
+        description:
+          'An audiovisual editorial publication documenting generative soundscapes and solar installations across remote desert observatories.',
+        category: 'Interactive',
+        technologies: ['Three.js', 'Web Audio API', 'TypeScript', 'GSAP'],
+        year: '2025',
+      },
+      {
+        id: 'atelier-verre',
+        index: '07',
+        title: 'ATELIER VERRE',
+        subtitle: 'Sculptural Objects & Flagship',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#F5F5F7',
+          bg2: '#E6E7EA',
+          ink: '#111111',
+          accent: '#E54837',
+          headline: 'VERRE',
+          subline: 'ARCHITECTURAL VESSELS & EDITIONS',
+          tag: 'PROJECT-07.EXAMPLE',
+          layoutType: 'atelier',
+        }),
+        description:
+          'Bespoke digital flagship for a Parisian glassworks studio blending curated lookbooks with tactile, zero-friction private acquisition.',
+        category: 'Commerce',
+        technologies: ['Next.js', 'TypeScript', 'Headless Commerce', 'Motion'],
+        year: '2025',
+      },
+      {
+        id: 'nocturne-press',
+        index: '08',
+        title: 'SWISS QUARTERLY',
+        subtitle: 'Independent Art & Grid Essay',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#ECECEE',
+          bg2: '#DFDFE3',
+          ink: '#111111',
+          accent: '#E54837',
+          headline: 'ISSUE 08',
+          subline: 'ON NEO-BRUTALIST TYPOGRAPHY',
+          tag: 'PROJECT-08.EXAMPLE',
+          layoutType: 'split',
+        }),
+        description:
+          'Editorial reading room engineered around Swiss grid typography, long-form essays on visual culture, and annotated footnotes.',
+        category: 'Editorial',
+        technologies: ['React', 'TypeScript', 'Tailwind CSS', 'MDX'],
+        year: '2024',
+      },
+      {
+        id: 'forma-kinetic',
+        index: '09',
+        title: 'FORMA / KINETIC',
+        subtitle: 'Variable Display Type Foundry',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#E54837',
+          bg2: '#CF3A29',
+          ink: '#111111',
+          accent: '#F5F5F7',
+          headline: 'FORMA',
+          subline: 'DISTORTION & VARIABLE SPECIMEN',
+          tag: 'PROJECT-09.EXAMPLE',
+          layoutType: 'kinetic',
+        }),
+        description:
+          'Interactive variable-font specimen tester and licensing platform where letterforms warp and stretch in response to cursor velocity.',
+        category: 'Web Experience',
+        technologies: ['TypeScript', 'Canvas 2D', 'Variable Fonts', 'CSS'],
+        year: '2024',
+      },
+      {
+        id: 'kinetix-supply',
+        index: '10',
+        title: 'KINETIX SUPPLY',
+        subtitle: 'Modular Hardware & Edition Store',
+        fallbackMockup: createEditorialMockup({
+          bg1: '#141416',
+          bg2: '#0B0B0D',
+          ink: '#F5F5F7',
+          accent: '#E54837',
+          headline: 'KINETIX',
+          subline: 'LIMITED RUN AUDIO HARDWARE',
+          tag: 'PROJECT-10.EXAMPLE',
+          layoutType: 'gallery',
+        }),
+        description:
+          'Direct-to-collector e-commerce experience for limited-edition modular synthesizers with exploded CAD diagrams and sound previews.',
+        category: 'Commerce',
+        technologies: ['React', 'TypeScript', 'Web Audio', 'Stripe'],
+        year: '2024',
+      },
+    ];
+
+    const PROJECTS_DATA = RAW_PROJECTS_DATA.map((item) => {
+      const media = MEDIA_CONFIG[item.id] || {};
+      const customImage = media.image && media.image.trim() !== '' ? media.image.trim() : null;
+      return {
+        ...item,
+        thumbnail: customImage || item.fallbackMockup,
+        liveUrl: media.url && media.url.trim() !== '' ? media.url.trim() : 'https://example.com',
+      };
+    });
+
+    const NAV_ITEMS = ['HOME', 'PROJECTS', 'ABOUT', 'CONTACT'];
+    const CATEGORIES = ['ALL', 'Web Experience', 'Interactive', 'Editorial', 'Commerce'];
+    const SOCIAL_LINKS = [
+      { label: 'INSTAGRAM', handle: '@aelfinaell_', url: 'https://instagram.com/aelfinaell_' },
+      { label: 'GITHUB', handle: 'github.com/nael-project', url: 'https://github.com/nael-project' },
+      { label: 'WHATSAPP', handle: '083895345454', url: 'https://wa.me/6283895345454' },
+      { label: 'EMAIL', handle: 'alfin2007k@gmail.com', url: 'mailto:alfin2007k@gmail.com' },
+    ];
+
+    // =========================================================================
+    // 3. STATE
+    // =========================================================================
+    let activeSection = 'HOME';
+    let activeProjectIndex = 0;
+    let selectedCategory = 'ALL';
+    let mobileMenuOpen = false;
+    let isDragging = false;
+    let dragDeltaX = 0;
+    let pointerStartX = 0;
+    let hasDragged = false;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 4. UTILITIES
+    // =========================================================================
+    function getCircularOffset(index, activeIdx, total) {
+      let diff = index - activeIdx;
+      const half = total / 2;
+      if (diff > half) diff -= total;
+      if (diff < -half) diff += total;
+      return diff;
+    }
+
+    function openProject(project) {
+      const toast = document.getElementById('launch-toast');
+      document.getElementById('toast-title').textContent = project.title;
+      document.getElementById('toast-url').textContent = project.liveUrl;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3600);
+
+      window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION RENDERING
+    // =========================================================================
+    function renderNav() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map((item) => {
+        const isActive = activeSection === item;
+        return `
+          <button
+            type="button"
+            data-nav="${item}"
+            class="font-mono-code relative py-1 text-[11px] font-medium tracking-[0.22em] transition-colors duration-300 ${
+              isActive ? 'text-[#111111]' : 'text-[#5A5D64] hover:text-[#E54837]'
+            }"
+          >
+            ${item}
+            <span class="absolute bottom-0 left-0 h-[2px] bg-[#E54837] transition-all duration-300 ${
+              isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
+            }"></span>
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map((item, idx) => {
+        const isActive = activeSection === item;
+        return `
+          <button
+            type="button"
+            data-nav="${item}"
+            class="flex items-baseline justify-between border-b border-[#111111]/15 py-3 text-left"
+          >
+            <span class="font-display-editorial text-3xl font-black tracking-[0.04em] ${
+              isActive ? 'text-[#E54837]' : 'text-[#111111]'
+            }">${item}</span>
+            <span class="font-mono-code text-xs font-medium tracking-[0.2em] text-[#5A5D64]">0${idx + 1}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function navigateTo(section) {
+      activeSection = section;
+      mobileMenuOpen = false;
+      updateMobileDrawer();
+
+      NAV_ITEMS.forEach((sec) => {
+        const el = document.getElementById('section-' + sec);
+        if (!el) return;
+        if (sec === section) {
+          el.classList.remove('hidden');
+          if (sec !== 'PROJECTS') el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      renderNav();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (mobileMenuOpen) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.innerHTML = '<i data-lucide="x" class="h-4 w-4"></i>';
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<i data-lucide="menu" class="h-4 w-4"></i>';
+        document.body.style.overflow = '';
+      }
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. 3D CAROUSEL BUILD & UPDATE
+    // =========================================================================
+    function buildCarouselCards() {
+      const container = document.getElementById('carousel-cards-container');
+      container.innerHTML = PROJECTS_DATA.map((project, idx) => {
+        const techTags = project.technologies
+          .slice(0, 2)
+          .map(
+            (tech) =>
+              `<span class="font-mono-code rounded border border-[#111111]/15 bg-[#E8E9EB] px-2 py-0.5 text-[10px] font-medium tracking-[0.1em] text-[#222222]">${tech}</span>`
+          )
+          .join('');
+
+        return `
+          <article
+            data-card-index="${idx}"
+            class="carousel-card absolute w-[86vw] max-w-[330px] sm:w-[460px] sm:max-w-none lg:w-[550px]"
+          >
+            <div
+              data-card-inner="${idx}"
+              class="group relative cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/15 bg-[#F5F5F7] transition-all duration-500"
+            >
+              <div data-top-bar="${idx}" class="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-[3px] bg-[#E54837]"></div>
+
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#EAEBEC]">
+                <img
+                  src="${project.thumbnail}"
+                  alt="${project.title} — ${project.subtitle}"
+                  onerror="this.onerror=null;this.src=PROJECTS_DATA[${idx}].fallbackMockup;"
+                  draggable="false"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out"
+                />
+
+                <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 sm:top-3.5 sm:left-3.5 sm:right-3.5">
+                  <span class="font-mono-code truncate rounded-full border border-[#111111]/15 bg-[#F5F5F7]/92 px-2.5 py-1 text-[9px] font-semibold tracking-[0.14em] text-[#111111] shadow-sm backdrop-blur-md sm:px-3 sm:text-[10px] sm:tracking-[0.18em]">
+                    ${project.index} — ${project.category.toUpperCase()}
+                  </span>
+
+                  <span class="font-mono-code shrink-0 rounded-full border border-[#111111]/15 bg-[#111111] px-2 py-1 text-[9px] font-medium tracking-[0.14em] text-[#F5F5F7] sm:px-2.5 sm:text-[10px] sm:tracking-[0.16em]">
+                    ${project.year}
+                  </span>
+                </div>
+
+                <div
+                  data-cta-badge="${idx}"
+                  class="font-mono-code absolute right-3 bottom-3 z-10 hidden items-center gap-1.5 rounded-full border border-[#111111] bg-[#E54837] px-3 py-1.5 text-[9px] font-bold tracking-[0.16em] text-[#F5F5F7] shadow-[0_10px_25px_rgba(229,72,55,0.4)] transition-all duration-300 group-hover:bg-[#111111] sm:right-4 sm:bottom-4 sm:gap-2 sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.2em]"
+                >
+                  <span>OPEN LIVE SITE</span>
+                  <i data-lucide="arrow-up-right" class="h-3 w-3 sm:h-3.5 sm:w-3.5"></i>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 border-t border-[#111111]/12 bg-[#F5F5F7] px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
+                <div class="min-w-0">
+                  <h2 class="font-display-editorial truncate text-base font-black tracking-[0.04em] text-[#111111] sm:text-xl">
+                    ${project.title}
+                  </h2>
+                  <p class="truncate text-[11px] font-medium text-[#4B4E54] sm:text-xs">
+                    ${project.subtitle}
+                  </p>
+                </div>
+
+                <div class="hidden shrink-0 items-center gap-1.5 sm:flex">
+                  ${techTags}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach click handlers to cards
+      container.querySelectorAll('[data-card-inner]').forEach((el) => {
+        el.addEventListener('click', () => {
+          if (hasDragged) return;
+          const idx = Number(el.getAttribute('data-card-inner'));
+          if (idx === activeProjectIndex) {
+            openProject(PROJECTS_DATA[idx]);
+          } else {
+            setActiveProject(idx);
+          }
+        });
+      });
+
+      // Build dots
+      const dotsContainer = document.getElementById('carousel-dots');
+      dotsContainer.innerHTML = PROJECTS_DATA.map(
+        (p, idx) => `
+          <button
+            type="button"
+            data-dot="${idx}"
+            aria-label="View ${p.title}"
+            class="h-1.5 w-1.5 rounded-full bg-[#111111]/20 transition-all duration-300 hover:bg-[#111111]/50"
+          ></button>
+        `
+      ).join('');
+
+      dotsContainer.querySelectorAll('[data-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setActiveProject(Number(dot.getAttribute('data-dot')));
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function updateCarousel() {
+      const total = PROJECTS_DATA.length;
+      const vw = window.innerWidth;
+      const isMobile = vw < 640;
+      const baseSpacing = isMobile ? Math.round(vw * 0.62) : vw < 1024 ? 350 : 455;
+      const activeProject = PROJECTS_DATA[activeProjectIndex];
+
+      // Update counters & text
+      document.getElementById('counter-current').textContent = activeProject.index;
+      document.getElementById('counter-total').textContent = '/ ' + String(total).padStart(2, '0');
+      document.getElementById('counter-title').textContent = activeProject.title;
+      document.getElementById('active-project-desc').textContent = activeProject.description;
+      document.getElementById('footer-total').textContent = String(total).padStart(2, '0');
+      document.getElementById('archive-total').textContent = String(total).padStart(2, '0');
+
+      const visitBtn = document.getElementById('btn-visit-active');
+      visitBtn.href = activeProject.liveUrl;
+
+      // Update 3D card transforms
+      PROJECTS_DATA.forEach((_, idx) => {
+        const card = document.querySelector(`[data-card-index="${idx}"]`);
+        const inner = document.querySelector(`[data-card-inner="${idx}"]`);
+        const topBar = document.querySelector(`[data-top-bar="${idx}"]`);
+        const ctaBadge = document.querySelector(`[data-cta-badge="${idx}"]`);
+        const dot = document.querySelector(`[data-dot="${idx}"]`);
+
+        const offset = getCircularOffset(idx, activeProjectIndex, total);
+        const absOffset = Math.abs(offset);
+        const isVisible = isMobile ? absOffset <= 1 : absOffset <= 2;
+        const isCenter = offset === 0;
+
+        const dragInfluence = isDragging ? dragDeltaX * (isMobile ? 0.5 : 0.35) : 0;
+        const translateX = offset * baseSpacing + dragInfluence;
+        const translateZ = isCenter ? (isMobile ? 40 : 75) : -130 * absOffset;
+        const scale = isCenter ? 1 : absOffset === 1 ? (isMobile ? 0.82 : 0.78) : 0.61;
+        const rotateY = isCenter ? 0 : offset < 0 ? (isMobile ? 14 : 20) : (isMobile ? -14 : -20);
+        const rotateZ = isCenter ? 0 : offset * (isMobile ? 1.6 : 2.4);
+        const opacity = !isVisible ? 0 : isCenter ? 1 : absOffset === 1 ? (isMobile ? 0.65 : 0.78) : 0.32;
+        const zIndex = 30 - absOffset * 10;
+
+        card.style.transform = `translate3d(${translateX}px, 0px, ${translateZ}px) scale(${scale}) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg)`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(zIndex);
+        card.style.pointerEvents = isVisible ? 'auto' : 'none';
+        card.setAttribute('aria-hidden', String(!isCenter));
+
+        if (isDragging) {
+          card.classList.add('is-dragging');
+        } else {
+          card.classList.remove('is-dragging');
+        }
+
+        if (isCenter) {
+          inner.className =
+            'group relative cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/30 bg-[#F5F5F7] shadow-[0_22px_50px_-14px_rgba(17,17,17,0.28),0_0_0_1px_rgba(17,17,17,0.06)] transition-all duration-500 hover:border-[#E54837]';
+          topBar.classList.remove('hidden');
+          ctaBadge.classList.remove('hidden');
+          ctaBadge.classList.add('flex');
+          dot.className = 'h-1.5 w-4 rounded-full bg-[#E54837] transition-all duration-300 sm:w-6';
+        } else {
+          inner.className =
+            'group relative cursor-pointer overflow-hidden rounded-2xl border border-[#111111]/15 bg-[#F5F5F7] shadow-[0_18px_40px_-12px_rgba(17,17,17,0.18)] transition-all duration-500 hover:border-[#111111]/40';
+          topBar.classList.add('hidden');
+          ctaBadge.classList.add('hidden');
+          ctaBadge.classList.remove('flex');
+          dot.className =
+            'h-1.5 w-1.5 rounded-full bg-[#111111]/20 transition-all duration-300 hover:bg-[#111111]/50';
+        }
+      });
+    }
+
+    function setActiveProject(newIdx) {
+      const total = PROJECTS_DATA.length;
+      activeProjectIndex = (newIdx + total) % total;
+      updateCarousel();
+    }
+
+    // =========================================================================
+    // 7. PROJECTS ARCHIVE & CONTACT RENDERING
+    // =========================================================================
+    function renderArchive() {
+      const filtersEl = document.getElementById('archive-filters');
+      const listEl = document.getElementById('archive-list');
+
+      filtersEl.innerHTML = CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="font-mono-code rounded-full border px-3.5 py-1.5 text-[9px] font-semibold tracking-[0.16em] uppercase transition-all sm:px-4 sm:text-[10px] sm:tracking-[0.18em] ${
+              active
+                ? 'border-[#111111] bg-[#E54837] text-[#F5F5F7]'
+                : 'border-[#111111]/18 bg-[#F5F5F7] text-[#333333] hover:border-[#111111] hover:text-[#111111]'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      filtersEl.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-cat');
+          renderArchive();
+        });
+      });
+
+      const filtered =
+        selectedCategory === 'ALL'
+          ? PROJECTS_DATA
+          : PROJECTS_DATA.filter((p) => p.category === selectedCategory);
+
+      listEl.innerHTML = filtered
+        .map((project, idx) => {
+          const techs = project.technologies
+            .map(
+              (tech) =>
+                `<span class="font-mono-code rounded border border-[#111111]/15 bg-[#F5F5F7] px-2 py-0.5 text-[10px] font-medium text-[#222222]">${tech}</span>`
+            )
+            .join('');
+
+          return `
+            <div
+              data-archive-id="${project.id}"
+              class="group flex cursor-pointer flex-col gap-4 py-6 transition-colors hover:bg-black/5 sm:gap-5 sm:px-4 sm:py-7 md:flex-row md:items-center md:justify-between"
+            >
+              <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+                <div class="flex items-center gap-3.5">
+                  <span class="font-mono-code text-xs font-bold tracking-[0.18em] text-[#E54837]">
+                    ${project.index}
+                  </span>
+
+                  <div class="h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-[#111111]/15 bg-[#F5F5F7] shadow-sm">
+                    <img
+                      src="${project.thumbnail}"
+                      alt="${project.title}"
+                      onerror="this.onerror=null;this.src=PROJECTS_DATA.find(p=>p.id==='${project.id}').fallbackMockup;"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <span class="font-mono-code ml-auto rounded-full border border-[#111111]/15 bg-[#F5F5F7] px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#333333] sm:hidden">
+                    ${project.category.toUpperCase()}
+                  </span>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-3">
+                    <h2 class="font-display-editorial text-lg font-black tracking-[0.03em] text-[#111111] transition-colors group-hover:text-[#E54837] sm:text-2xl">
+                      ${project.title}
+                    </h2>
+                    <span class="font-mono-code hidden rounded-full border border-[#111111]/15 bg-[#F5F5F7] px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-[#333333] sm:inline-block">
+                      ${project.category.toUpperCase()}
+                    </span>
+                  </div>
+                  <p class="mt-1 max-w-xl text-xs font-medium leading-relaxed text-[#4B4E54] sm:text-sm">
+                    ${project.description}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 md:justify-end md:gap-6">
+                <div class="flex flex-wrap gap-1.5">${techs}</div>
+
+                <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
+                  <span class="font-mono-code text-xs font-semibold text-[#52545A]">${project.year}</span>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full border border-[#111111]/20 bg-[#F5F5F7] text-[#111111] transition-all group-hover:border-[#E54837] group-hover:bg-[#E54837] group-hover:text-[#F5F5F7]">
+                    <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-archive-id]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const id = row.getAttribute('data-archive-id');
+          const proj = PROJECTS_DATA.find((p) => p.id === id);
+          if (proj) openProject(proj);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderSocials() {
+      const grid = document.getElementById('social-links-grid');
+      grid.innerHTML = SOCIAL_LINKS.map(
+        (item) => `
+          <a
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between rounded-xl border border-[#111111]/15 bg-[#F5F5F7] px-4 py-3.5 transition-all hover:border-[#E54837] hover:bg-[#111111] sm:px-5 sm:py-4"
+          >
+            <div class="min-w-0 pr-2">
+              <span class="font-mono-code block text-[10px] font-semibold tracking-[0.2em] text-[#E54837]">
+                ${item.label}
+              </span>
+              <span class="mt-0.5 block truncate text-sm font-semibold text-[#111111] transition-colors group-hover:text-[#F5F5F7]">
+                ${item.handle}
+              </span>
+            </div>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 shrink-0 text-[#111111] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E54837]"></i>
+          </a>
+        `
+      ).join('');
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      buildCarouselCards();
+      updateCarousel();
+      renderArchive();
+      renderSocials();
+      lucide.createIcons();
+
+      // Delegate navigation clicks
+      document.body.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-nav]');
+        if (target) {
+          navigateTo(target.getAttribute('data-nav'));
+        }
+      });
+
+      // Mobile drawer button
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        mobileMenuOpen = !mobileMenuOpen;
+        updateMobileDrawer();
+      });
+
+      // Prev / Next buttons
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        setActiveProject(activeProjectIndex - 1);
+      });
+      document.getElementById('btn-next').addEventListener('click', () => {
+        setActiveProject(activeProjectIndex + 1);
+      });
+
+      // Visit button
+      document.getElementById('btn-visit-active').addEventListener('click', (e) => {
+        e.preventDefault();
+        openProject(PROJECTS_DATA[activeProjectIndex]);
+      });
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (activeSection !== 'HOME') return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setActiveProject(activeProjectIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setActiveProject(activeProjectIndex + 1);
+        }
+      });
+
+      // Drag / Swipe on 3D Stage
+      const stage = document.getElementById('carousel-stage');
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        isDragging = true;
+        pointerStartX = e.clientX;
+        hasDragged = false;
+        dragDeltaX = 0;
+        stage.classList.remove('cursor-grab');
+        stage.classList.add('cursor-grabbing');
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - pointerStartX;
+        if (Math.abs(dx) > 8) hasDragged = true;
+        dragDeltaX = dx;
+        updateCarousel();
+      });
+
+      const finalizeDrag = () => {
+        if (!isDragging) return;
+        const threshold = window.innerWidth < 640 ? 40 : 55;
+        if (dragDeltaX <= -threshold) {
+          setActiveProject(activeProjectIndex + 1);
+        } else if (dragDeltaX >= threshold) {
+          setActiveProject(activeProjectIndex - 1);
+        }
+        isDragging = false;
+        dragDeltaX = 0;
+        stage.classList.remove('cursor-grabbing');
+        stage.classList.add('cursor-grab');
+        updateCarousel();
+        setTimeout(() => {
+          hasDragged = false;
+        }, 60);
+      };
+
+      stage.addEventListener('pointerup', finalizeDrag);
+      stage.addEventListener('pointercancel', finalizeDrag);
+      stage.addEventListener('pointerleave', () => {
+        if (isDragging) finalizeDrag();
+      });
+
+      // Copy Email
+      document.getElementById('btn-copy-email').addEventListener('click', () => {
+        const email = document.getElementById('contact-email-text').textContent.trim();
+        const btn = document.getElementById('btn-copy-email');
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(email).catch(() => {});
+        }
+        btn.innerHTML = '<i data-lucide="check" class="h-3.5 w-3.5"></i><span>COPIED</span>';
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = '<i data-lucide="copy" class="h-3.5 w-3.5"></i><span>COPY ADDRESS</span>';
+          lucide.createIcons();
+        }, 2400);
+      });
+
+      // Responsive recalculation
+      window.addEventListener('resize', updateCarousel);
+    });
+  </script>
+</body>
+</html>
